@@ -1,0 +1,524 @@
+$breakpoints: (
+  'sp': 'screen and (max-width: 480px)',
+  'tab': 'screen and (max-width: 768px)',
+  'pc': 'screen and (max-width: 1024px)',
+  ) !default;
+
+
+@mixin mq($breakpoint: sp) {
+  @media #{map-get($breakpoints, $breakpoint)} {
+    @content;
+  }
+}
+
+/* 共通部品 */
+html {
+  font-family: "Zen Kaku Gothic New",
+    sans-serif;
+  color: #382710;
+  background-color: #fcfaf2;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  font-size: 62.5%;
+}
+
+body {
+  font-size: 1.6rem;
+}
+
+.u-wrapper {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 100px;
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px;
+
+  @include mq(tab) {
+    padding: 0 15px;
+    flex-flow: column;
+  }
+}
+
+.u-sectiontitle {
+  font-size: 3.2rem;
+  font-weight: 500;
+    @include mq(tab) {
+    font-size: 2.4rem;
+  }
+}
+
+.u-sectionHeading {
+  display: flex;
+  flex-flow: column nowrap;
+  gap: 10px;
+}
+
+.u-pikupimg {
+  max-width: 640px;
+}
+
+img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+main {
+  padding: 100px 0;
+  width: 69%;
+  display: flex;
+  flex-flow: column nowrap;
+  gap: 56px;
+
+  @include mq(pc) {
+    width: 100%;
+  }
+
+  @include mq(tab) {
+    padding: 50px 0;
+  }
+
+  @include mq(sp) {
+    padding: 50px 0 30px;
+  }
+
+}
+
+
+.u-main__bottom {
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+
+  .u-main-item {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 12px;
+    flex: 1;
+
+    .u-main__detail {
+      display: flex;
+      flex-flow: column nowrap;
+      gap: 6px;
+    }
+
+    .u-main__detailDate {
+      font-size: 1.4rem;
+    }
+
+    .u-main__detailText {
+      font-size: 1.5rem;
+    }
+  }
+
+  @include mq(pc) {
+    width: 100%;
+  }
+
+  @include mq(tab) {
+    padding: 50px 0;
+
+  }
+
+  @include mq(sp) {
+    padding: 50px 0 30px;
+    flex-flow: column nowrap;
+  }
+}
+
+
+aside {
+  padding: 100px 0;
+  width: 28%;
+
+  @include mq(pc) {
+    width: 100%;
+  }
+
+  @include mq(sp) {
+    padding: 0 0 50px;
+    gap: 41px;
+  }
+}
+
+
+
+
+/* ここから記述します。 */
+
+.header {
+  height: 100px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+
+  @include mq(tab) {
+    height: auto;
+    padding: 0;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    max-width: none;
+  }
+}
+
+.header__logo {
+  @include mq(tab) {
+    margin: 11px 30px;
+    width: 120px;
+  }
+}
+
+.header__nav {
+  @include mq(tab) {
+    width: 100%;
+    background-color: #f4eed8;
+  }
+}
+
+.header__list {
+  display: flex;
+  gap: 20px;
+
+  @include mq(tab) {
+    padding: 8px 20px;
+    justify-content: center;
+  }
+}
+
+.header__menuLink {
+  font-weight: 500;
+  font-size: 16px;
+
+  @include mq(tab) {
+    font-size: 14px;
+  }
+}
+
+
+.firstView {
+  position: relative;
+}
+
+.firstView__img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+
+  @include mq(tab) {
+    height: 240px;
+  }
+}
+
+.firstView__title {
+  width: 580px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 40px;
+  text-align: center;
+  background-color: rgba(255, 253, 247, 0.9);
+  padding: 8px 32px;
+
+  @include mq(tab) {
+    width: 302px;
+    font-size: 22px;
+    padding: 3px 10px;
+  }
+
+  .firstView__title--bold {
+    display: block;
+    font-weight: 500;
+  }
+}
+
+.news {
+  display: flex;
+  flex-flow: column nowrap;
+  justify-content: flex-start;
+  gap: 36px;
+
+  .news__detail {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 6px;
+  }
+
+  @include mq(tab) {
+    gap: 20px;
+  }
+}
+
+// おすすめ雑貨
+.special {
+  display: flex;
+  flex-flow: column nowrap;
+  justify-content: flex-start;
+  gap: 36px;
+
+  .special__detail {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 6px;
+  }
+
+  .link_btn {
+    margin-right: 20px;
+    text-align: right;
+    position: relative;
+
+    &::after {
+      content: url(../image/arrow.svg);
+      display: inline-block;
+      position: absolute;
+
+    }
+  }
+
+  @include mq(tab) {
+    gap: 20px;
+  }
+}
+
+
+//商品カテゴリ
+.category {
+  display: flex;
+  flex-flow: column nowrap;
+  gap: 25px;
+  padding-bottom: 3rem;
+
+  .category__top {
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: center;
+    gap: 34px;
+
+    .link_btn {
+      text-align: right;
+      position: relative;
+      margin-right: 20px;
+
+      &::after {
+        content: url(../image/arrow.svg);
+        display: inline-block;
+        position: absolute;
+
+      }
+    }
+  }
+
+  .category_list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+
+    .category_item {
+      display: block;
+      border: 1px solid #DED9C3;
+      border-radius: 5px;
+      text-align: center;
+      padding: 11px 6px;
+
+      a {
+        display: block;
+      }
+
+      .category__btnText {
+        font-size: 1.4rem;
+        text-align: center;
+        letter-spacing: 0.05em;
+      }
+    }
+  }
+
+  .category__search {
+    display: flex;
+    border: 1px solid #d4cdb3;
+    border-radius: 3px;
+    height: 43px;
+
+    .category__searchInput {
+      background-color: #fff;
+      width: calc(100% - 53px);
+      padding: 8px;
+    }
+
+    .category__searchBtn {
+      background-color: #fff2bf;
+      padding: 10px;
+      width: 53px;
+    }
+  }
+}
+
+
+.popularity {
+
+  padding-bottom: 3rem;
+
+  .link_btn {
+    text-align: right;
+    margin-right: 20px;
+    position: relative;
+    padding: 1.5rem 0;
+
+    &::after {
+      content: url(../image/arrow.svg);
+      display: inline-block;
+      position: absolute;
+
+    }
+  }
+
+  .popularity_list {
+
+    .popularity_item {
+      border-top: 1px solid #e8e3d2;
+      display: flex;
+      gap: 20px;
+      padding: 14px 0;
+
+      .popularity__itemDate {
+        font-size: 1.4rem;
+      }
+
+      .popularity__itemText {
+        font-size: 1.4rem;
+      }
+    }
+
+    .popularity_item:last-child {
+      border-bottom: 1px solid #e8e3d2;
+    }
+  }
+}
+
+//フェイスブック
+.post {
+  width: 100%;
+
+  .post__title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .post__linkImg {
+      height: 37px;
+      width: 37px;
+    }
+  }
+
+  .link_btn {
+    text-align: right;
+    margin-right: 20px;
+    position: relative;
+    padding: 1.5rem 0;
+
+    &::after {
+      content: url(../image/arrow.svg);
+      display: inline-block;
+      position: absolute;
+
+    }
+  }
+
+  iframe {
+    width: 100%;
+  }
+}
+
+
+
+//フッター
+
+.footer {
+  background-color: #fff;
+  padding: 42px;
+
+  @include mq(tab) {
+    padding: 48px 30px 14px;
+  }
+
+  .footer__contents {
+    display: flex;
+    max-width: 985px;
+    margin: 0 auto;
+    gap: 160px;
+
+    @include mq(pc) {
+      gap: 50px;
+    }
+
+    @include mq(tab) {
+      flex-direction: column-reverse;
+      gap: 20px;
+    }
+  }
+
+  .footer__left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .footer__catch {
+    font-size: 14px;
+  }
+
+
+  .footer__menu {
+    display: flex;
+    gap: 160px;
+
+    @include mq(pc) {
+      gap: 80px;
+    }
+
+    @include mq(tab) {
+      flex-direction: column;
+      gap: 40px;
+    }
+  }
+
+  .footer__center {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .footer__title {
+    display: inline;
+    border-bottom: 0.5px solid #b2572f;
+    padding-bottom: 4px;
+  }
+
+  .footer__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .footer__item {
+    font-size: 16px;
+  }
+
+  .footer__right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}

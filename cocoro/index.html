@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <!-- ウェブページの文字エンコーディングを指定するために使用されます。 -->
+    <meta charset="utf-8" />
+    <!-- ウェブページのビューポート（表示領域）の設定を指定します。 -->
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <!-- ウェブページのタイトルに使用されます。 -->
+    <title>cocoro雑貨店</title>
+    <!-- ウェブページの簡潔な説明や概要を提供するために使用されます。 -->
+    <meta name="description" content="こころに優しいひとときを" />
+    <!-- モバイルブラウザが電話番号の検出やリンク化を行わないように設定しています。 -->
+    <meta name="format-detection" content="telephone=no" />
+    <!-- ファビコンを設定しています。 -->
+    <link rel="icon" href="image/favicon.ico">
+    <!-- Google Fontsの「Zen Kaku Gothic New」を設定しています。 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New&display=swap" rel="stylesheet">
+    <!-- reset.cssは、destyleを使用しています。 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/destyle.css@1.0.15/destyle.css" />
+    <!-- スタイルシート（css）を呼び出しています -->
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <header class="header u-wrapper">
+        <p href="index.html"><img class="header__logo" src="image/logo.svg" alt="ロゴ画像"></p>
+        <nav class="header__nav">
+            <ul class="header__list">
+                <li class="header__menu"><a class="header__menuLink" href="#">トップ</a></li>
+                <li class="header__menu"><a class="header__menuLink" href="#">商品紹介</a></li>
+                <li class="header__menu"><a class="header__menuLink" href="#">ブログ</a></li>
+                <li class="header__menu"><a class="header__menuLink" href="#">お問い合わせ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="firstView">
+        <picture>
+            <source srcset="image/firstView-pc.png" media="(min-width: 768px)" />
+            <img class="firstView__img" src="image/firstView-sp.png" alt="">
+
+            <h1 class="firstView__title">こころに優しいひとときを<br>COCORO_BLOG</h1>
+        </picture>
+    </section>
+
+    <div class="u-wrapper">
+        <main>
+
+            <!-- news -->
+            <section id="news" class="news">
+                <div class="u-sectionHeading">
+                    <h2 class="u-sectiontitle">最新のお知らせ</h2>
+                    <p class="">心温まる雑貨やイベント情報をぜひチェックしてください<br>
+                        皆様のお越しを心よりお待ちしております。</p>
+                </div>
+
+                <div class="news__detail">
+                    <p><img class="u-pikupimg" src="image/news-pickup.png" alt=""></p>
+                    <p>2024.06.25</p>
+                    <h3>お客様感謝デーのお知らせ</h3>
+                    <p>日頃のご愛顧に感謝して、6月30日にお客様感謝デーを開催します。特典やプレゼントも<br>
+                        ご用意しておりますので、ぜひお越しください。</p>
+                </div>
+
+
+                <div class="u-main__bottom">
+
+                    <div class="u-main-item">
+                        <img src="image/news1.png" alt="机の上に服のある画像">
+                        <div class="u-main__detail">
+                            <p class="u-main__detailDate">2024.06.20</p>
+                            <h3>夏季営業時間のご案内</h3>
+                            <p class="u-main__detailText">
+                                夏季期間中の営業時間が変更になります。7月1日から8月31日まで、平日は10:00〜18:00、土日は11:00〜17:00となります。</p>
+                        </div>
+                    </div>
+
+                    <div class="u-main-item">
+                        <img src="image/news2.png" alt="机の上に服のある画像">
+                        <div class="u-main__detail">
+                            <p class="u-main__detailDate">2024.06.15</p>
+                            <h3>ワークショップ開催のお知らせ</h3>
+                            <p class="u-main__detailText">6月20日に手作りキャンドルのワークショップを開催します。初心者の方も大歓迎です。ぜひご参加ください。</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- おすすめ雑貨特集 -->
+            <section class="special" id="special">
+                <div class="u-sectionHeading">
+                    <h2 class="u-sectiontitle">おすすめ雑貨特集</h2>
+                    <p class="">こころに優しい雑貨たちを厳選してご紹介します。<br>
+                        新しいお気に入りを見つけてください。</p>
+                </div>
+
+                <div class="special__detail">
+                    <p><img class="u-pikupimg" src="image/special-pickup.png" alt=""></p>
+                    <p>2024.06.10</p>
+                    <h3>新作アクセサリーのご紹介</h3>
+                    <p>手作りの新作アクセサリーが入荷しました。自然のモチーフを取り入れたデザインで、こ<br>ころに優しいひとときをお届けします。</p>
+                </div>
+
+
+                <div class="u-main__bottom">
+
+                    <div class="u-main-item">
+                        <img src="image/special1.png" alt="机の上に服のある画像">
+                        <div class="u-main__detail">
+                            <p class="u-main__detailDate">2024.06.05</p>
+                            <h3>サマーセールのお知らせ</h3>
+                            <p class="u-main__detailText">
+                                夏6月10日からサマーセールを開催いたします。 店内の全商品が20％オフになります。ぜひこの機会にお立ち寄りください。</p>
+                        </div>
+                    </div>
+
+                    <div class="u-main-item">
+                        <img src="image/special2.png" alt="机の上に服のある画像">
+                        <div class="u-main__detail">
+                            <p class="u-main__detailDate">2024.06.01</p>
+                            <h3>新商品入荷のお知らせ</h3>
+                            <p class="u-main__detailText">新しいアイテムが入荷しました。優しい色合いの陶器や手作りのキャンドルなど、心温まる雑貨をぜひご覧ください。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="link_btn"><a href="">その他の記事はこちら</a></p>
+            </section>
+        </main>
+
+
+        <!-- 右のレイアウト -->
+
+        <aside>
+            <!-- 商品カテゴリ -->
+            <section class="category">
+
+                <div class="category__top">
+                    <div class="">
+                        <h2 class="u-sectiontitle">商品カテゴリ</h2>
+                        <p>心を込めた商品を各カテゴリでご紹介</p>
+                    </div>
+                    <p class="link_btn"> <a href="">こころ雑貨の商品を全てみる</a></p>
+                </div>
+
+                <div class="category_list">
+                    <div class="category_item">
+                        <a href="">
+                            <p><img src="image/category1.png" alt="キッチン用品"></p>
+                            <p class="category__btnText">食器・キッチン用品</p>
+                        </a>
+                    </div>
+
+                    <div class="category_item">
+                        <a href="">
+                            <p><img src="image/category2.png" alt="キッチン用品"></p>
+                            <p class="category__btnText">アクセサリー</p>
+                        </a>
+                    </div>
+
+                    <div class="category_item">
+                        <a href="">
+                            <p><img src="image/category3.png" alt="キッチン用品"></p>
+                            <p class="category__btnText">インテリア雑貨</p>
+                        </a>
+                    </div>
+
+                    <div class="category_item">
+                        <a href="">
+                            <p><img src="image/category4.png" alt="キッチン用品"></p>
+                            <p class="category__btnText">ステーショナリー</p>
+                        </a>
+                    </div>
+
+                    <div class="category_item">
+                        <a href="">
+                            <p><img src="image/category5.png" alt="キッチン用品"></p>
+                            <p class="category__btnText">ガーデニング用品</p>
+                        </a>
+                    </div>
+
+                    <div class="category_item">
+                        <a href="">
+                            <p><img src="image/category6.png" alt="キッチン用品"></p>
+                            <p class="category__btnText">その他雑貨</p>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="category__search">
+                    <input class="category__searchInput" type="search" name="" id="">
+                    <button type="submit" class="category__searchBtn">検索</button>
+                </div>
+
+                <img src="image/category-search.png" alt="">
+            </section>
+
+
+            <!-- 人気記事 -->
+
+            <section id="popularity" class="popularity">
+                <div class="popularity_top">
+                    <div class="">
+                        <h2 class="u-sectiontitle">人気記事</h2>
+                        <p class="link_btn"> <a href="">全ての記事をみる</a></p>
+                    </div>
+                </div>
+
+                <dl class="popularity_list">
+                    <div class="popularity_item">
+                        <dt class="popularity__itemDate">2024.06.12</dt>
+                        <dd class="popularity__itemText">新作コレクション紹介</dd>
+                    </div>
+                    <div class="popularity_item">
+                        <dt class="popularity__itemDate">2024.06.07</dt>
+                        <dd class="popularity__itemText">人気アクセサリーベスト10</dd>
+                    </div>
+                    <div class="popularity_item">
+                        <dt class="popularity__itemDate">2024.06.02</dt>
+                        <dd class="popularity__itemText">キッチン雑貨コレクション</dd>
+                    </div>
+                    <div class="popularity_item">
+                        <dt class="popularity__itemDate">2024.05.30</dt>
+                        <dd class="popularity__itemText">ガーデニング用品特集</dd>
+                    </div>
+                    <div class="popularity_item">
+                        <dt class="popularity__itemDate">2024.05.25</dt>
+                        <dd class="popularity__itemText">ワークショップ体験</dd>
+                    </div>
+
+                    <div class="popularity_item">
+                        <dt class="popularity__itemDate">2024.05.20</dt>
+                        <dd class="popularity__itemText">インテリアアイデア10選</dd>
+                    </div>
+                </dl>
+
+            </section>
+
+
+            <!-- フェイスブック -->
+
+            <section class="post" id="post">
+                <div class="popularity_top">
+                    <div class="">
+                        <h2 class="u-sectiontitle post__title">
+                            <img class="post__linkImg" src="image/facebook.png" alt="">
+                            投稿記事
+                        </h2>
+                        <p class="link_btn"> <a href="">全てのポストをみる</a></p>
+                    </div>
+                </div>
+
+                <iframe
+                    src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Ffacebook&tabs=timeline&width=340&height=500&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=false&appId"
+                    width="340" height="500" style="border:none;overflow:hidden" scrolling="no" frameborder="0"
+                    allowfullscreen="true"
+                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+            </section>
+        </aside>
+    </div>
+
+    <footer class="footer">
+        <div class="footer__contents">
+            <div class="footer__left">
+                <a class="footer__link" href="#"><img class="footer__logo" src="image/logo.svg" alt=""></a>
+                <p class="footer__catch">日常に優しさと温もりを届ける雑貨店</p>
+                <p class="footer__copy">cocorozakka</p>
+            </div>
+
+            <div class="footer__menu">
+                <div class="footer__center">
+                    <h2 class="footer__title">店舗情報</h2>
+                    <ul class="footer__list">
+                        <li class="footer__item">住所: 東京都渋谷区神南1-1-1</li>
+                        <li class="footer__item">営業時間: 10:00〜19:00</li>
+                        <li class="footer__item">定休日: 水曜日</li>
+                        <li class="footer__item">電話番号: 03-1234-5678</li>
+                        <li class="footer__item">メール: info@cocorozakka.jp</li>
+                    </ul>
+                </div>
+
+                <div class="footer__right">
+                    <h2 class="footer__title">Menu</h2>
+                    <ul class="footer__list">
+                        <li class="footer__item"><a href="#">ホーム</a></li>
+                        <li class="footer__item"><a href="#">商品紹介</a></li>
+                        <li class="footer__item"><a href="#">ブログ</a></li>
+                        <li class="footer__item"><a href="#">お問い合わせ</a></li>
+                        <li class="footer__item"><a href="#">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

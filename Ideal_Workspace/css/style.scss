@@ -1,0 +1,766 @@
+@charset "utf-8";
+@use "variables" as v;
+@use "mixin" as m;
+
+//共通部分
+html {
+  font-size: 62.5%;
+}
+
+img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+
+}
+
+body {
+  font-size: 1.6rem;
+  line-height: 1.6;
+  color: #333;
+  overflow-x: hidden;
+}
+
+.u-section_title {
+  font-size: 3.2rem;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 8rem;
+
+  @media screen and (max-width: 375px) {
+    font-size: 2rem;
+    margin-bottom: 4rem;
+
+  }
+}
+
+.u-section_wrapper {
+  max-width: 1100px;
+  width: 95%;
+  margin: 0 auto;
+  padding: 7rem 0;
+
+  @media screen and (max-width: 768px) {
+    width: 95%;
+    padding: 3rem 16px;
+  }
+}
+
+//ヘッダー
+.header {
+  width: 1080px;
+  max-width: 90%;
+  margin: 0 auto;
+  padding: 25px 0;
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+
+  .hamburger-menu {
+    display: none;
+    width: 50px;
+    height: 80px;
+    position: relative;
+    top: 0;
+    right: 0;
+    z-index: 30;
+    cursor: pointer;
+    transition: 0.4s;
+    padding-top: 10px;
+  }
+
+  .hamburger-menu:hover {
+    opacity: 0.5;
+  }
+
+  .hamburger-menu span {
+    width: 30px;
+    height: 3px;
+    background: v.$main-Color;
+    position: absolute;
+    left: 15px;
+    transition: 0.4s ease-in-out;
+  }
+
+  .hamburger-menu span:nth-child(1) {
+    top: 28px;
+  }
+
+  .hamburger-menu span:nth-child(2) {
+    top: 38px;
+  }
+
+  .hamburger-menu span:nth-child(3) {
+    top: 48px;
+  }
+
+  .header_logo {
+    max-width: 195px;
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+
+    .header_btn {
+      background-color: v.$main-Color;
+      padding: 15px;
+      border-radius: 50px;
+      color: #fff;
+    }
+  }
+
+  @media screen and (max-width: 900px) {
+    padding: 2rem 1.6rem;
+
+    .header_logo {
+      max-width: 145px;
+    }
+
+    .hamburger-menu {
+      display: block;
+    }
+
+    #hamburger-navigation {
+      display: none;
+    }
+
+    #hamburger-navigation {
+      position: fixed;
+      top: 120px;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: v.$main-Color;
+      color: #fff;
+      z-index: 100;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    .nav-list {
+      margin: 5rem 0 0 3rem;
+      align-items: flex-start;
+      flex-direction: column;
+      color: #fff;
+    }
+
+    .list_item {
+      text-align: left;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+
+
+    #hamburger-navigation.active {
+      display: block;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .hamburger-menu.active span:nth-child(1) {
+      top: 40px;
+      left: 15px;
+      transform: rotate(-45deg);
+      background: v.$main-Color;
+    }
+
+    .hamburger-menu.active span:nth-child(2),
+    .hamburger-menu.active span:nth-child(3) {
+      top: 40px;
+      transform: rotate(45deg);
+      background: v.$main-Color;
+    }
+  }
+}
+
+
+
+//ファーストビュー
+.firstView {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto;
+  padding-bottom: 100px;
+
+  picture {
+    grid-column: 1;
+    grid-row: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    align-self: stretch;
+    min-height: 0;
+    z-index: 0;
+
+    .firstView_img {
+      width: 100%;
+      max-width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+    }
+  }
+
+  .firstView_outer {
+    grid-column: 1;
+    grid-row: 1;
+    position: relative;
+    z-index: 1;
+    align-self: start;
+    justify-self: start;
+    width: min(100%, 80rem);
+    padding: clamp(8rem, 14vh, 12rem) clamp(1.6rem, 8vw, 10rem) clamp(2rem, 4vh, 3rem);
+
+    .firstView_content {
+      display: flex;
+      flex-flow: column nowrap;
+      gap: 30px;
+      margin-bottom: 3rem;
+
+      .firstView_title {
+        font-size: 5rem;
+        color: #fff;
+        font-weight: 700;
+      }
+
+      .firstView_text {
+        color: #fff;
+        font-size: 2rem;
+        font-weight: bold;
+      }
+    }
+  }
+
+  .btn_wrap {
+    text-align: left;
+
+    .firstView_btn {
+      @include m.button;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .firstView_outer {
+      width: 100%;
+      padding: clamp(12rem, 42vw, 22rem) 1.6rem clamp(2rem, 4vh, 3rem);
+    }
+  }
+
+  @media screen and (max-width: 375px) {
+    .firstView_outer {
+      .firstView_content {
+        .firstView_title {
+          font-size: 3rem;
+        }
+
+        .firstView_text {
+          font-size: 1rem;
+
+        }
+      }
+    }
+  }
+}
+
+//悩みはありませんか
+.worries {
+  width: 100%;
+
+  .worries_contents {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 100px;
+
+    .worries_item {
+      display: flex;
+      flex-flow: column nowrap;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 3rem;
+
+      .worries_text {
+        color: #333;
+        font-size: 2rem;
+        font-weight: bold;
+
+      }
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+
+    .worries_contents {
+      flex-flow: column nowrap;
+      gap: 2rem;
+
+      .worries_item {
+        display: flex;
+        flex-flow: column nowrap;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 3rem;
+
+        .worries_text {
+          font-size: 1.6rem;
+        }
+      }
+    }
+  }
+
+}
+
+
+
+//解決策
+.solution {
+  background-color: #FBFFDD;
+  padding: 7rem 0;
+
+  .solution_contents {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 7rem;
+
+    .solution_item {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 7rem;
+      width: 100%;
+
+
+      .solution_image {
+        flex: 1;
+        max-width: 750px;
+
+        img {
+          width: 100%;
+          height: auto;
+          aspect-ratio: 750 / 420;
+        }
+      }
+
+      .solution_text {
+        flex: 1;
+        max-width: 500px;
+
+        .solution_subtitle {
+          color: #56A970;
+          font-size: 2.4rem;
+          margin-bottom: 3rem;
+        }
+      }
+    }
+
+    .solution_item:nth-of-type(2) {
+      flex-direction: row-reverse;
+      padding-left: 9rem;
+    }
+
+    .solution_item:nth-child(odd) {
+      padding-right: 9rem;
+    }
+
+
+
+  }
+
+  .btn_wrap {
+    text-align: center;
+
+    .solution_btn {
+      @include m.button;
+    }
+
+  }
+
+  @media screen and (max-width: 768px) {
+
+    .solution_contents {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 4rem;
+      padding: 4rem;
+      gap: 3rem;
+
+      .solution_item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3rem;
+        width: 100%;
+
+
+        .solution_image {
+          flex: 1;
+
+          img {
+            width: 250px;
+            height: 250px;
+            border-radius: 210px;
+            object-fit: cover;
+          }
+        }
+
+        .solution_text {
+          flex: 1;
+          max-width: 500px;
+
+          .solution_subtitle {
+            text-align: left;
+            color: #56A970;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+          }
+
+          p {
+            font-size: 1.6rem;
+          }
+        }
+      }
+
+      .solution_item:nth-of-type(2) {
+        flex-direction: column;
+        padding-left: 0;
+      }
+
+      .solution_item:nth-child(odd) {
+        padding-right: 0;
+      }
+
+
+
+    }
+
+    .btn_wrap {
+      text-align: center;
+
+      .solution_btn {
+        @include m.button;
+      }
+
+    }
+  }
+
+}
+
+
+
+//お金関係
+.fee {
+
+  .fee_contents {
+
+    display: flex;
+    flex-flow: row nowrap;
+    gap: 2rem;
+    margin-bottom: 3rem;
+
+    .fee_item {
+      flex: 1;
+      border: 1px solid #5C8052;
+      border-radius: 10px;
+
+      .fee_title {
+        background-color: v.$main-Color;
+        border-radius: 10px 0 10px 0;
+        color: #fff;
+        display: inline-block;
+        padding: 10px 45px;
+        font-weight: 700;
+      }
+
+      .fee_price {
+        padding: 2rem 0 4rem 0;
+        text-align: center;
+        border-bottom: 1px solid #000;
+
+        .fee_price_label {
+          color: #777;
+        }
+
+        .fee_price_value {
+          font-size: 2.4rem;
+          font-weight: 550;
+
+          span {
+            font-size: 3.5rem;
+          }
+        }
+      }
+
+      .fee_list {
+        display: flex;
+        flex-flow: column nowrap;
+        gap: 2rem;
+        justify-content: center;
+        align-items: center;
+        padding: 3rem;
+
+        .fee_list_item {
+          font-size: 2rem;
+        }
+      }
+    }
+  }
+
+  .fee_list_text {
+    background-color: #F7F7D7;
+    padding: 4rem 2rem;
+    margin-bottom: 3rem;
+    border-radius: 10px;
+  }
+
+  .btn_wrap {
+    text-align: center;
+
+    .fee_btn {
+      @include m.button;
+    }
+
+  }
+
+  @media screen and (max-width: 798px) {
+    padding: 0 16px;
+
+    .fee_contents {
+      flex-flow: column nowrap;
+
+      .fee_item {
+        .fee_price {
+          padding: 2rem 0 4rem 0;
+          text-align: center;
+          border-bottom: 1px solid #000;
+
+          .fee_price_label {
+            color: #777;
+          }
+
+          .fee_price_value {
+            font-size: 2.4rem;
+            font-weight: 550;
+
+            span {
+              font-size: 3.5rem;
+            }
+          }
+        }
+
+        .fee_list {
+          display: flex;
+          flex-flow: column nowrap;
+          gap: 2rem;
+          justify-content: center;
+          align-items: center;
+          padding: 3rem;
+
+          .fee_list_item {
+            font-size: 2rem;
+          }
+        }
+      }
+    }
+
+    .fee_list_text {
+      background-color: #F7F7D7;
+      padding: 4rem 2rem;
+      margin-bottom: 3rem;
+      border-radius: 10px;
+    }
+
+    .btn_wrap {
+      text-align: center;
+
+      .fee_btn {
+        @include m.button;
+      }
+
+    }
+  }
+}
+
+
+//お客様カスタマー
+.customer {
+  .customer_contents {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+
+    .customer_item {
+      display: flex;
+      flex-flow: column nowrap;
+      gap: 2rem;
+      width: 100%;
+
+      .customer_title {
+        font-size: 2.4rem;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+      }
+      p{
+        font-size: 1.6rem;
+      }
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+
+    .customer_contents {
+      flex-flow: column nowrap;
+
+      .customer_item {
+        display: flex;
+        flex-flow: column nowrap;
+        gap: 2rem;
+
+        .customer_title {
+          font-size: 2rem;
+          margin-bottom: 0.5rem;
+          font-weight: 500;
+        }
+        p{
+          font-size: 1.4rem;
+        }
+      }
+    }
+  }
+}
+
+
+
+//よくある質問
+.faq {
+  .faq_list {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 15px;
+    margin-bottom: 8rem;
+  }
+
+  .faq_q {
+    display: flex;
+    background-color: #37947D;
+    padding: 10px;
+    align-items: center;
+    color: #fff;
+    border-radius: 10px 10px 0 0;
+
+    span {
+      background-color: #fff;
+      border-radius: 20px;
+      padding: 1rem;
+      color: #37947D;
+      margin-right: 1.5rem;
+    }
+
+    p {
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+  }
+
+  .faq_a {
+    display: flex;
+    align-items: center;
+    background-color: #F8FBFC;
+    padding: 20px 10px;
+    border-radius: 0 0 10px 10px;
+
+    span {
+      background-color: #FFF2BF;
+      border-radius: 20px;
+      padding: 1rem;
+      margin-right: 1.5rem;
+    }
+
+    p {
+      color: #7F8387;
+    }
+  }
+
+  .btn_wrap {
+    text-align: center;
+
+    .faq_btn {
+      @include m.button;
+    }
+
+  }
+}
+
+
+//フッター
+.footer {
+  background-color: #E8F5F1;
+  padding: 3rem;
+
+  div {
+    margin: 0 auto;
+
+    .footer_logo {
+      border-bottom: 5px solid #fff;
+      padding-bottom: 2rem;
+
+      .footer_image {
+        max-width: 200px;
+      }
+    }
+
+    .footer_nav {
+      display: flex;
+      flex-flow: row nowrap;
+      gap: 3rem;
+      padding: 2rem 0;
+    }
+
+    .footer__copyright {
+      display: block;
+      text-align: center;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+
+    div {
+
+      .footer_logo {
+        text-align: center;
+        border-bottom: 5px solid #fff;
+        padding-bottom: 2rem;
+
+        .footer_image {
+          max-width: 200px;
+        }
+      }
+
+      .footer_nav {
+        display: flex;
+        flex-flow: column nowrap;
+        gap: 3rem;
+        padding: 2rem 0;
+      }
+
+      .footer__copyright {
+        display: block;
+        text-align: center;
+      }
+    }
+  }
+
+
+}
